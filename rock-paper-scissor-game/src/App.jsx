@@ -4,15 +4,11 @@ export default function App() {
   const [gameResult, setGameResult] = useState('');
 
   const onChangeOptions = (e) => {
-    console.log('user Option', e.target.value);
 
-    const userOption =
-      e.target.value === 'rock' ? 1 : e.target.value === 'scissor' ? 2 : 3;
+    const userOption = e.target.value === 'rock' ? 1 : e.target.value === 'scissor' ? 2 : 3;
     const computerValue = getComputerSelectedOption();
-    console.log('computerValue', computerValue);
     if (computerValue === userOption) {
       setGameResult('Game tied');
-      console.log('g1');
     } else if (
       (userOption === 1 && computerValue === 2) ||
       (userOption === 2 && computerValue === 3) ||
